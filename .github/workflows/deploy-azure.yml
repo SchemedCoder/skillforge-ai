@@ -1,0 +1,43 @@
+name: Deploy to Azure Container Apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      resource_group:
+        description: Azure Resource Group
+        required: true
+        default: rg-skillforge-ai
+      location:
+        description: Azure Region
+        required: true
+        default: centralindia
+      app_name:
+        description: Container App name
+        required: true
+        default: skillforge-ai
+      llm_provider:
+        description: LLM Provider (mock | azure_openai | openai)
+        required: true
+        default: mock
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy single container (scale-to-zero)
+        shell: bash
+        env:
+          RESOURCE_GROUP: ${{ inputs.resource_group }}
+          LOCATION: ${{ inputs.location }}
+          APP_NAME: ${{ inputs.app_name }}
+          LLM_PROVIDER: ${{ inputs.llm_provider }}
+        run: |
+          chmod +x deploy/azure/deploy.sh
+          ./deploy/azure/deploy.sh

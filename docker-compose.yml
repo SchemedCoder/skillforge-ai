@@ -1,0 +1,20 @@
+services:
+  skillforge-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-mock}
+      - SKILLFORGE_DATA_DIR=/app/data
+      - SKILLFORGE_DB_PATH=/app/data/gold/skillforge_gold.db
+    volumes:
+      - skillforge_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  skillforge_data:

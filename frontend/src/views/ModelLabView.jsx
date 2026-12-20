@@ -214,7 +214,7 @@ export default function ModelLabView() {
 
           <div className="grid-2" style={{ gap: '12px' }}>
             <div className="field">
-              <label>Missed Default Loss (FN $)</label>
+              <label>FN Loss ($)</label>
               <input
                 type="number"
                 step="500"
@@ -224,7 +224,7 @@ export default function ModelLabView() {
               />
             </div>
             <div className="field">
-              <label>False Decline Cost (FP $)</label>
+              <label>FP Cost ($)</label>
               <input
                 type="number"
                 step="200"
@@ -294,19 +294,19 @@ export default function ModelLabView() {
                   {cm && (
                     <div className="grid-2" style={{ gap: '10px' }}>
                       <div className="surface-subtle">
-                        <div className="kpi-label">True Positive (Caught)</div>
+                        <div className="kpi-label">TP · Caught</div>
                         <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--accent-primary)' }}>{cm.tp}</div>
                       </div>
                       <div className="surface-subtle">
-                        <div className="kpi-label">False Negative (Missed)</div>
+                        <div className="kpi-label">FN · Missed</div>
                         <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--accent-warm)' }}>{cm.fn}</div>
                       </div>
                       <div className="surface-subtle">
-                        <div className="kpi-label">False Positive (Review)</div>
+                        <div className="kpi-label">FP · Review</div>
                         <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--accent-navy)' }}>{cm.fp}</div>
                       </div>
                       <div className="surface-subtle">
-                        <div className="kpi-label">True Negative (Approved)</div>
+                        <div className="kpi-label">TN · Approved</div>
                         <div style={{ fontSize: '22px', fontWeight: 700 }}>{cm.tn}</div>
                       </div>
                     </div>
@@ -320,26 +320,26 @@ export default function ModelLabView() {
                   Helps BFSI risk &amp; business heads pick the cut-off minimizing expected credit loss plus false-decline cost.
                 </p>
                 <div className="table-wrap">
-                  <table className="data-table">
+                  <table className="data-table" style={{ fontSize: '12.5px' }}>
                     <thead>
                       <tr>
-                        <th>Threshold</th>
-                        <th>Precision</th>
-                        <th>Recall</th>
-                        <th>F1</th>
-                        <th>Expected Total Loss</th>
-                        <th>Savings vs. No Model</th>
+                        <th style={{ padding: '9px 8px' }}>Thr</th>
+                        <th style={{ padding: '9px 8px' }}>Prec</th>
+                        <th style={{ padding: '9px 8px' }}>Recall</th>
+                        <th style={{ padding: '9px 8px' }}>F1</th>
+                        <th style={{ padding: '9px 8px' }}>Exp. Loss</th>
+                        <th style={{ padding: '9px 8px' }}>Savings</th>
                       </tr>
                     </thead>
                     <tbody>
                       {model.threshold_sweep.map((row) => (
                         <tr key={row.threshold}>
-                          <td className="mono" style={{ fontWeight: 700 }}>{row.threshold}</td>
-                          <td className="mono">{(row.precision * 100).toFixed(1)}%</td>
-                          <td className="mono">{(row.recall * 100).toFixed(1)}%</td>
-                          <td className="mono">{row.f1}</td>
-                          <td className="mono">${row.total_expected_cost_usd.toLocaleString()}</td>
-                          <td>
+                          <td className="mono" style={{ fontWeight: 700, padding: '10px 8px' }}>{row.threshold}</td>
+                          <td className="mono" style={{ padding: '10px 8px' }}>{(row.precision * 100).toFixed(1)}%</td>
+                          <td className="mono" style={{ padding: '10px 8px' }}>{(row.recall * 100).toFixed(1)}%</td>
+                          <td className="mono" style={{ padding: '10px 8px' }}>{row.f1}</td>
+                          <td className="mono" style={{ padding: '10px 8px' }}>${row.total_expected_cost_usd.toLocaleString()}</td>
+                          <td style={{ padding: '10px 8px' }}>
                             <span className="tag tag-teal mono">
                               ${row.savings_vs_no_model_usd.toLocaleString()}
                             </span>
@@ -412,7 +412,7 @@ export default function ModelLabView() {
                   />
                 </div>
               </div>
-              <div className="grid-4" style={{ gap: '10px', alignItems: 'end' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1.55fr 1fr 1fr auto', gap: '10px', alignItems: 'end' }}>
                 <div className="field">
                   <label>Segment</label>
                   <select
@@ -427,7 +427,7 @@ export default function ModelLabView() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Income (USD)</label>
+                  <label>Income ($)</label>
                   <input
                     type="number"
                     className="input"
@@ -436,7 +436,7 @@ export default function ModelLabView() {
                   />
                 </div>
                 <div className="field">
-                  <label>Loan Amount (USD)</label>
+                  <label>Loan ($)</label>
                   <input
                     type="number"
                     className="input"

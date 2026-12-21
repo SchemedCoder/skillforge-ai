@@ -13,6 +13,7 @@ echo "==> Ensuring containerapp extension is ready"
 az extension add --name containerapp --upgrade --only-show-errors >/dev/null 2>&1 || true
 az provider register --namespace Microsoft.App --wait >/dev/null 2>&1 || true
 az provider register --namespace Microsoft.OperationalInsights --wait >/dev/null 2>&1 || true
+az provider register --namespace Microsoft.ContainerRegistry --wait >/dev/null 2>&1 || true
 
 echo "==> Creating resource group: $RESOURCE_GROUP ($LOCATION)"
 az group create --name "$RESOURCE_GROUP" --location "$LOCATION" --output none
